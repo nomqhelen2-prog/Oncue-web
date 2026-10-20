@@ -69,6 +69,28 @@ function DetailDrawer({ inv, onClose, onTogglePaid, onDelete, onUpdate }: {
 
   async function saveEdits() {
     setSaving(true);
+
+    const dayHours = [1,2,3,4,5,6,7].map(i => {
+      const h = (edit as any)[`day_${i}_hours`];
+      const r = (inv as any)[`day_${i}_rate`] as number | null;
+      return h !== "" && h != null ? { hours: parseFloat(h), rate: r ?? 0 } : null;
+    });
+
+    // Auto-recalculate labour total from day hours, or fixed/daily rate as fallback
+    let labourTotal = dayHours.reduce((sum, d) => sum + (d ? d.hours * d.rate : 0), 0);
+    if (labourTotal === 0) {
+      if (edit.fixed_rate)  labourTotal = parseFloat(edit.fixed_rate);
+      else if (edit.daily_rate && edit.days_worked) {
+        const days = parseFloat(edit.days_worked) || 1;
+        labourTotal = parseFloat(edit.daily_rate) * days;
+      }
+    }
+
+    const purchaseAmt = edit.purchase_amount ? parseFloat(edit.purchase_amount) : 0;
+    const fuelAmt     = edit.fuel_amount     ? parseFloat(edit.fuel_amount)     : 0;
+    const prePayAmt   = edit.pre_pay_amount  ? parseFloat(edit.pre_pay_amount)  : 0;
+    const totalOwed   = labourTotal + purchaseAmt + fuelAmt - prePayAmt;
+
     const patch: Partial<Invoice> = {
       whatsapp:        edit.whatsapp       || null,
       bank_name:       edit.bank_name      || null,
@@ -87,7 +109,8 @@ function DetailDrawer({ inv, onClose, onTogglePaid, onDelete, onUpdate }: {
       purchase_amount: edit.purchase_amount ? parseFloat(edit.purchase_amount) : null,
       fuel_amount:     edit.fuel_amount    ? parseFloat(edit.fuel_amount)     : null,
       pre_pay_amount:  edit.pre_pay_amount ? parseFloat(edit.pre_pay_amount)  : null,
-      total_owed:      edit.total_owed     ? parseFloat(edit.total_owed)      : null,
+      labour_total:    labourTotal > 0 ? labourTotal : null,
+      total_owed:      totalOwed,
       day_1_hours: edit.day_1_hours !== "" ? parseFloat(edit.day_1_hours) : null,
       day_2_hours: edit.day_2_hours !== "" ? parseFloat(edit.day_2_hours) : null,
       day_3_hours: edit.day_3_hours !== "" ? parseFloat(edit.day_3_hours) : null,
@@ -121,10 +144,10 @@ function DetailDrawer({ inv, onClose, onTogglePaid, onDelete, onUpdate }: {
     inv.setup_rate   ? ["Setup Rate", fmt(inv.setup_rate)]   : ["", ""],
     ["Venues Worked", inv.stores_worked],
     ["Labour Total", fmt(inv.labour_total)],
-    inv.bought_items === "yes" ? ["Items Bought", inv.purchase_details] : ["", ""],
-    inv.bought_items === "yes" ? ["Purchase Amount", fmt(inv.purchase_amount)] : ["", ""],
-    inv.fuel_contribution === "yes" ? ["Fuel Amount", fmt(inv.fuel_amount)] : ["", ""],
-    inv.pre_pay === "yes" ? ["Pre-Pay Deduction", fmt(inv.pre_pay_amount)] : ["", ""],
+    inv.purchase_details  ? ["Items Bought",     inv.purchase_details]        : ["", ""],
+    inv.purchase_amount   ? ["Purchase Amount",  fmt(inv.purchase_amount)]    : ["", ""],
+    inv.fuel_amount       ? ["Fuel Amount",      fmt(inv.fuel_amount)]        : ["", ""],
+    inv.pre_pay_amount    ? ["Pre-Pay Deduction",fmt(inv.pre_pay_amount)]     : ["", ""],
     ["Total Owed", fmt(inv.total_owed)],
     ["Submission Date", fmtDate(inv.submission_date || inv.created_at)],
     ["Agreed to T&Cs", inv.agreed_to_terms ? "Yes" : "No"],
