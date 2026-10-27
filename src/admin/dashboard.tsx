@@ -597,8 +597,9 @@ function StatCard({ label, value, sub, accent }: {
 type NavItem = { id: string; label: string; icon: React.ReactNode };
 
 const NAV: NavItem[] = [
-  { id: "submissions", label: "Invoices",      icon: <FileText size={17} /> },
-  { id: "promoters",   label: "Promoters",    icon: <Users    size={17} /> },
+  { id: "submissions", label: "Invoices",   icon: <FileText  size={17} /> },
+  { id: "promoters",   label: "Promoters",  icon: <Users     size={17} /> },
+  { id: "settings",    label: "Settings",   icon: <Settings  size={17} /> },
 ];
 
 // ── CSV export ────────────────────────────────────────────────────────────────
@@ -667,6 +668,7 @@ export default function AdminDashboard() {
   const [adminName, setAdminName]       = useState("");
   const [activeNav, setActiveNav]       = useState("submissions");
   const [sidebarOpen, setSidebarOpen]   = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [monthFilter, setMonthFilter]   = useState<string>("all"); // "all" or "YYYY-MM"
 
   // Promoters
@@ -775,6 +777,15 @@ export default function AdminDashboard() {
     navigate("/admin/login");
   }
 
+  async function resetPassword() {
+    if (!adminEmail) return;
+    await supabase.auth.resetPasswordForEmail(adminEmail, {
+      redirectTo: `${window.location.origin}/admin/reset-password`,
+    });
+    setUserMenuOpen(false);
+    alert(`Password reset email sent to ${adminEmail}`);
+  }
+
   const filtered = invoices
     .filter(inv => {
       const week = getWeek(inv.submission_date || inv.created_at);
@@ -833,49 +844,33 @@ export default function AdminDashboard() {
       {/* Nav */}
       <nav className="flex-1 px-3 py-5 flex flex-col gap-1">
         {NAV.map(item => (
-          <button
-            key={item.id}
-            onClick={() => { setActiveNav(item.id); setSidebarOpen(false); }}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-none text-sm font-semibold tracking-wide transition text-left ${
-              activeNav === item.id
-                ? "bg-[var(--color-gold)] text-black"
-                : "text-white/60 hover:text-white hover:bg-white/5"
-            }`}
-          >
-            {item.icon}
-            {item.label}
-          </button>
+          item.id === "settings" ? (
+            <Link
+              key={item.id}
+              to="/admin/settings"
+              onClick={() => setSidebarOpen(false)}
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-none text-sm font-semibold tracking-wide transition text-left text-white/60 hover:text-white hover:bg-white/5"
+            >
+              {item.icon}
+              {item.label}
+            </Link>
+          ) : (
+            <button
+              key={item.id}
+              onClick={() => { setActiveNav(item.id); setSidebarOpen(false); }}
+              className={`w-full flex items-center gap-3 px-4 py-3 rounded-none text-sm font-semibold tracking-wide transition text-left ${
+                activeNav === item.id
+                  ? "bg-[var(--color-gold)] text-black"
+                  : "text-white/60 hover:text-white hover:bg-white/5"
+              }`}
+            >
+              {item.icon}
+              {item.label}
+            </button>
+          )
         ))}
       </nav>
 
-      {/* Settings link */}
-      <div className="px-3 pb-2">
-        <Link
-          to="/admin/settings"
-          className="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold tracking-wide text-white/60 hover:text-white hover:bg-white/5 transition"
-        >
-          <Settings size={17} /> Settings
-        </Link>
-      </div>
-
-      {/* User + sign out */}
-      <div className="border-t border-white/10 px-4 py-5">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-8 h-8 bg-[var(--color-gold)]/20 flex items-center justify-center text-[var(--color-gold)] text-sm font-black flex-shrink-0">
-            {adminName.charAt(0)}
-          </div>
-          <div className="min-w-0">
-            <p className="text-white text-sm font-semibold truncate">{adminName}</p>
-            <p className="text-white/40 text-xs truncate">{adminEmail}</p>
-          </div>
-        </div>
-        <button
-          onClick={signOut}
-          className="w-full flex items-center gap-2 text-white/50 hover:text-white text-xs uppercase tracking-widest transition py-1"
-        >
-          <LogOut size={13} /> Sign Out
-        </button>
-      </div>
     </>
   );
 
@@ -914,14 +909,40 @@ export default function AdminDashboard() {
               <Menu size={22} />
             </button>
             <h1 className="text-xl sm:text-2xl font-black text-black tracking-tight flex-1">Dashboard</h1>
-            {/* User pill */}
-            <div className="flex items-center gap-2 bg-black/10 rounded-full px-3 py-1.5">
-              <div className="w-6 h-6 rounded-full bg-black/20 flex items-center justify-center flex-shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-black/70">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-                </svg>
-              </div>
-              <span className="text-xs font-bold text-black/70 hidden sm:inline">{adminName || "Admin"}</span>
+            {/* User pill + dropdown */}
+            <div className="relative">
+              <button
+                onClick={() => setUserMenuOpen(o => !o)}
+                className="flex items-center gap-2 bg-black/10 rounded-full px-3 py-1.5 hover:bg-black/20 transition"
+              >
+                <div className="w-6 h-6 rounded-full bg-black/20 flex items-center justify-center flex-shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-black/70">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </div>
+                <span className="text-xs font-bold text-black/70 hidden sm:inline">{adminName || "Admin"}</span>
+                <ChevronDown size={13} className="text-black/50 hidden sm:block" />
+              </button>
+              {userMenuOpen && (
+                <>
+                  <div className="fixed inset-0 z-40" onClick={() => setUserMenuOpen(false)} />
+                  <div className="absolute right-0 top-full mt-2 z-50 bg-[#1a1a1a] border border-white/10 shadow-xl w-48 py-1">
+                    <button
+                      onClick={resetPassword}
+                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-white/70 hover:text-white hover:bg-white/5 transition text-left"
+                    >
+                      <Settings size={14} /> Reset Password
+                    </button>
+                    <div className="border-t border-white/10 my-1" />
+                    <button
+                      onClick={() => { setUserMenuOpen(false); signOut(); }}
+                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-400 hover:text-red-300 hover:bg-white/5 transition text-left"
+                    >
+                      <LogOut size={14} /> Log Out
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </header>
