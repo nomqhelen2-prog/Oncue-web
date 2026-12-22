@@ -176,7 +176,7 @@ function ContactPage() {
       <section className="relative overflow-hidden">
         {/* Background image — lazy loaded, absolutely positioned */}
         <img
-          src="https://sjqncrtrprldnmfg.public.blob.vercel-storage.com/DUSSE%20X%20NOSTRA-55.jpeg"
+          src="/images/web/nostra-banner.webp"
           alt=""
           loading="lazy"
           decoding="async"

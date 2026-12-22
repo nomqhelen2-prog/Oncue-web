@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { images } from "./assets/images";
 import { ProgressiveImage } from "./components/ProgressiveImage";
+import { vercelImg } from "./lib/imgOptimize";
 
 export default CollabPage;
 
@@ -42,8 +43,7 @@ function LogoCard({ name, logo, url }: { name: string; logo: string; url: string
             <div className="absolute inset-4 bg-gray-100 animate-pulse rounded-lg" />
           )}
           <img
-            src={logo}
-            srcSet={`${logo} 1x`}
+            src={import.meta.env.PROD && logo.startsWith("http") ? vercelImg(logo, 400) : logo}
             alt={name}
             className={`w-4/5 h-4/5 object-contain transition-opacity duration-400 ${logoLoaded ? "opacity-100" : "opacity-0"}`}
             loading="lazy"

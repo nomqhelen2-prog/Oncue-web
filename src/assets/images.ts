@@ -1,36 +1,34 @@
-const img = (filename: string) => `/images/${encodeURIComponent(filename)}`;
-
 export const images = {
   // ── Homepage sections ────────────────────────────────────────────────────
   home: {
     // Main hero background (full-screen image behind the title)
-    heroBackground: img("Oncue homepage background.png"),
+    heroBackground: "/images/web/home-hero.webp",
 
     // "Who we are" about section image
-    aboutImage: img("IMG_2122.jpeg"),
+    aboutImage: "/images/web/home-about.webp",
 
     // Carousel slides — swap filenames here to change each slide
     carousel: {
-      slide1: img("Ayoosh Global Launch.jpeg"),   // Brand Activation
-      slide2: img("D'usse X Ashmed Hour.jpeg"),    // Corporate Event
-      slide3: img("IMG_8964.JPG"),                  // Brand Activation — Patrón
+      slide1: "/images/web/slide-1.webp",   // Brand Activation
+      slide2: "/images/web/slide-2.webp",    // Corporate Event
+      slide3: "/images/web/slide-3.webp",                  // Brand Activation — Patrón
     },
   },
 
   // ── About page ───────────────────────────────────────────────────────────
   about: {
-    elAlta: img("el alta.jpeg"),
-    img8975: img("IMG_8975.jpeg"),
-    activation: img("c5079eb0-3b8f-49a3-b67e-8ce8cd351923.jpeg"),
-    aboutUs3: img("ayoosh.jpeg"),
-    img1403: img("IMG_1403.jpeg"),
+    elAlta: "/images/web/about-el-alta.webp",
+    img8975: "/images/web/about-8975.webp",
+    activation: "/images/web/about-activation.webp",
+    aboutUs3: "/images/web/about-ayoosh.webp",
+    img1403: "/images/web/about-1403.webp",
   },
 
   // ── Services page ────────────────────────────────────────────────────────
-  servicesBackground: img("c5079eb0-3b8f-49a3-b67e-8ce8cd351923.jpeg"),
+  servicesBackground: "/images/web/services-bg.webp",
 
   // ── Contact page ─────────────────────────────────────────────────────────
-  contact: img("Copy of 303.jpeg"),
+  contact: "/images/web/contact.webp",
   collaborations: {
     nespresso:            "https://sjqncrtrprldnmfg.public.blob.vercel-storage.com/Nespresso.webp",
     dusseAshmedHour:      "https://sjqncrtrprldnmfg.public.blob.vercel-storage.com/D%27usse%20X%20Ashmed%20Hour.jpeg",
