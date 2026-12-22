@@ -3,6 +3,10 @@
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
 
+  "crons": [
+    { "path": "/api/keepalive", "schedule": "0 6 * * 1,4" }
+  ],
+
   "images": {
     "domains": ["sjqncrtrprldnmfg.public.blob.vercel-storage.com"],
     "sizes": [400, 800, 1200, 1920],

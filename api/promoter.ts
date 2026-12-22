@@ -30,6 +30,55 @@ async function uploadBase64(
   return urlData.publicUrl;
 }
 
+function esc(v: unknown): string {
+  return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/** Emails the application (with photos attached) to ADMIN_EMAIL. Returns true if Resend accepted it. */
+async function emailBackup(fields: Record<string, any>, rawImages: string[], reason: string): Promise<boolean> {
+  try {
+    const apiKey     = process.env.RESEND_API_KEY;
+    const adminEmail = process.env.ADMIN_EMAIL;
+    const from       = process.env.RESEND_FROM ?? "onboarding@resend.dev";
+    if (!apiKey || !adminEmail) return false;
+
+    const labels: [string, string][] = [
+      ["Name", "name"], ["Age", "age"], ["Location", "location"],
+      ["WhatsApp", "phone"], ["Email", "email"], ["Height", "height"],
+      ["Dress size", "dress_size"], ["Top size", "top_size"], ["Pant size", "pant_size"],
+      ["About", "description"],
+    ];
+    const rows = labels
+      .map(([label, key]) => `<tr><td style="padding:6px 12px 6px 0;color:#888;vertical-align:top">${label}</td><td style="padding:6px 0;font-weight:600">${esc(fields[key])}</td></tr>`)
+      .join("");
+
+    const attachments = rawImages
+      .map((img, i) => {
+        const comma = img.indexOf(",");
+        return comma === -1 ? null : { filename: `photo-${i + 1}.jpg`, content: img.slice(comma + 1) };
+      })
+      .filter(Boolean);
+
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from,
+        to: adminEmail,
+        subject: `BACKUP: Promoter application from ${fields.name ?? "Unknown"} (not saved to database)`,
+        html: `<div style="font-family:sans-serif;max-width:600px">
+          <p style="background:#fff3cd;padding:12px;border-radius:4px"><strong>This application was NOT saved to the database</strong> (${esc(reason)}).
+          Photos are attached. Restore Supabase, then re-enter it from the details below.</p>
+          <table style="font-size:14px;border-collapse:collapse">${rows}</table></div>`,
+        attachments,
+      }),
+    });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
@@ -49,6 +98,9 @@ export default async function handler(req: any, res: any) {
       rawImages.map((img, i) => uploadBase64(supabaseClient, img, i))
     );
   } catch (err: any) {
+    // Storage unavailable (e.g. Supabase paused) — email the application + photos instead
+    const backedUp = await emailBackup(fields, rawImages, err.message ?? "Image upload failed");
+    if (backedUp) return res.status(200).json({ success: true, backup: true });
     return res.status(500).json({ error: err.message ?? "Image upload failed" });
   }
 
@@ -74,7 +126,11 @@ export default async function handler(req: any, res: any) {
     .from("promoter_applications")
     .insert([record]);
 
-  if (dbError) return res.status(500).json({ error: dbError.message });
+  if (dbError) {
+    const backedUp = await emailBackup(fields, rawImages, dbError.message);
+    if (backedUp) return res.status(200).json({ success: true, backup: true });
+    return res.status(500).json({ error: dbError.message });
+  }
 
   // Email notification — non-blocking
   try {
