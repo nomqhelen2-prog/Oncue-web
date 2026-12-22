@@ -94,7 +94,7 @@ const collabs = [
   { name: "Ayoosh Global",           tag: "Product Launch",      img: images.collaborations.ayooshGlobalLaunch,  type: "portrait" },
   { name: "Maxhosa Kulture Festival", tag: "Festival",  img: images.collaborations.maxhosaKultureFestival, type: "portrait" },
   { name: "D'Ussé",                  tag: "In-Store Activation",          img: images.collaborations.dusse2,            type: "portrait" },
-  { name: "GWM — Women Who Move Us", tag: "Women's Lifestyle Event",      img: images.collaborations.gwmWomenWhoMoveUs, type: "portrait" },
+  { name: "GWM: Women Who Move Us", tag: "Women's Lifestyle Event",      img: images.collaborations.gwmWomenWhoMoveUs, type: "portrait" },
   { name: "LDV",                     tag: "Vehicle Launch Event",         img: images.collaborations.ldvLaunch,         type: "portrait" },
 ];
 
@@ -196,7 +196,7 @@ function CollabPage() {
                 objectPosition="center 20%"
                 priority={idx === 0}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
               <figcaption className="absolute bottom-6 left-6 text-white">
                 <p className="text-2xl font-bold uppercase tracking-widest">{c.name}</p>
                 {c.tag && (

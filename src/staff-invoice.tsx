@@ -2,13 +2,13 @@ import { useState, useEffect } from "react";
 import { CheckCircle } from "lucide-react";
 
 // ── T&Cs ──────────────────────────────────────────────────────────────────
-const TERMS = `ONCUE MARKETING — PROMOTER TERMS & CONDITIONS
+const TERMS = `ONCUE MARKETING: PROMOTER TERMS & CONDITIONS
 
 These terms apply to all activations and events including, but not limited to, campaigns run for Rolex, Patrón, Nespresso, D'Ussé, FNB, Bombay Sapphire, Comfort, Ayoosh, Formula 1, Luxe Awards, and all other OnCue Marketing clients.
 
 SHIFT NOTIFICATION
 • Notify OnCue Marketing at least 48 hours in advance if you cannot work a shift.
-• SMS, voicemail and messages via friends are NOT acceptable notice — contact your coordinator directly via WhatsApp.
+• SMS, voicemail and messages via friends are NOT acceptable notice. Contact your coordinator directly via WhatsApp.
 • Failure to arrive without proper notice results in immediate blacklisting and forfeiture of all outstanding payment.
 • A penalty equal to the full monetary value of the missed shift applies.
 
@@ -395,10 +395,10 @@ export default function StaffInvoicePage() {
           {/* ── Job Details ── */}
           <Section>
             <SectionHeading>Job Details</SectionHeading>
-            <Field label="WhatsApp Group Name" hint="Insert the WhatsApp group name for this job. If there was no group, write the brand and role — e.g. 'Patrón Backup Promoter'">
+            <Field label="WhatsApp Group Name" hint="Insert the WhatsApp group name for this job. If there was no group, write the brand and role, e.g. 'Patrón Backup Promoter'">
               <input className={inputCls} value={data.whatsappGroup} onChange={e => upd({ whatsappGroup: e.target.value })} placeholder="e.g. Patrón Brand Ambassador Dec" required />
             </Field>
-            <Field label="Date(s) of Job / Event" hint="Enter the date(s) the job took place. For multiple days, list all dates — e.g. 13/09/2026, 14/09/2026">
+            <Field label="Date(s) of Job / Event" hint="Enter the date(s) the job took place. For multiple days, list all dates, e.g. 13/09/2026, 14/09/2026">
               <input className={inputCls} value={data.jobDate} onChange={e => upd({ jobDate: e.target.value })} placeholder="e.g. 13/09/2026" required />
             </Field>
             <Field label="Job Type">
@@ -422,7 +422,7 @@ export default function StaffInvoicePage() {
             {/* Daily rate fields */}
             {data.jobType === "daily" && (
               <>
-                <Field label="Daily Rate (ZAR)" hint="Numbers only — do not add the Rand symbol">
+                <Field label="Daily Rate (ZAR)" hint="Numbers only. Do not add the Rand symbol">
                   <input className={inputCls} type="number" min="0" step="0.01" value={data.dailyRate} onChange={e => upd({ dailyRate: e.target.value })} placeholder="e.g. 800" />
                 </Field>
                 <Field label="Total Days Worked">
@@ -464,7 +464,7 @@ export default function StaffInvoicePage() {
                       </Field>
                     </div>
                     <div className="grid grid-cols-2 gap-8">
-                      <Field label="Hours Worked" hint="Use a full stop for part hours — e.g. 4.5">
+                      <Field label="Hours Worked" hint="Use a full stop for part hours, e.g. 4.5">
                         <input className={inputCls} type="number" min="0" step="0.5" value={data.dayHours[i] ?? ""} onChange={e => updDay("dayHours", i, e.target.value)} placeholder="e.g. 8" />
                       </Field>
                       <Field label="Rate Per Hour (ZAR)" hint="Numbers only">
@@ -478,7 +478,7 @@ export default function StaffInvoicePage() {
 
             {/* Fixed rate */}
             {data.jobType === "fixed" && (
-              <Field label="Fixed Rate for the Job (ZAR)" hint="Numbers only — do not add the Rand symbol">
+              <Field label="Fixed Rate for the Job (ZAR)" hint="Numbers only. Do not add the Rand symbol">
                 <input className={inputCls} type="number" min="0" step="0.01" value={data.fixedRate} onChange={e => upd({ fixedRate: e.target.value })} placeholder="e.g. 1500" />
               </Field>
             )}
@@ -492,7 +492,7 @@ export default function StaffInvoicePage() {
 
             {/* Stores worked — shown once job type is selected */}
             {data.jobType && (
-              <Field label="Event / Activation Venue" hint="Brand name and venue — e.g. 'Patrón Sandton City'. Add (return) if you revisited a venue.">
+              <Field label="Event / Activation Venue" hint="Brand name and venue, e.g. 'Patrón Sandton City'. Add (return) if you revisited a venue.">
                 <textarea
                   className={`${inputCls} resize-none`} rows={4}
                   value={data.storeList} onChange={e => upd({ storeList: e.target.value })}

@@ -67,9 +67,9 @@ export default async function handler(req: any, res: any) {
 
     if (settings?.whatsapp_enabled && process.env.RESEND_API_KEY && process.env.ADMIN_EMAIL) {
       const name   = `${fields["First Name"] ?? ""} ${fields["Last Name"] ?? ""}`.trim();
-      const amount = fields["Total Owed (ZAR)"] ?? "—";
-      const group  = fields["WhatsApp Group"] ?? "—";
-      const jobDate = fields["Job Date"] ?? fields["Submission Date"] ?? "—";
+      const amount = fields["Total Owed (ZAR)"] ?? "N/A";
+      const group  = fields["WhatsApp Group"] ?? "N/A";
+      const jobDate = fields["Job Date"] ?? fields["Submission Date"] ?? "N/A";
 
       const baseUrl = process.env.VERCEL_URL
         ? `https://${process.env.VERCEL_URL}`

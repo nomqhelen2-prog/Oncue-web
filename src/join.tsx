@@ -51,7 +51,7 @@ async function blobToBase64(blob: Blob): Promise<string> {
 
 // ── Shared styles ─────────────────────────────────────────────────────────────
 const inputCls =
-  "w-full bg-transparent border-b border-white/30 py-3 focus:outline-none focus:border-[var(--color-gold)] text-white placeholder:text-white/40 text-base";
+  "w-full bg-transparent border-b border-white/30 py-3 focus:outline-none focus:border-[var(--color-gold)] text-white placeholder:text-white/60 text-base";
 const labelCls = "block text-xs uppercase tracking-widest text-white mb-2 font-bold";
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -123,7 +123,7 @@ function JoinPage() {
       imageData = await Promise.all(compressed.map(b => blobToBase64(b)));
     } catch {
       setStatus("error");
-      setError("Could not process your photos — please try different images.");
+      setError("Could not process your photos. Please try different images.");
       return;
     }
 
@@ -146,7 +146,7 @@ function JoinPage() {
       setPreviews([]);
     } catch (err: any) {
       setStatus("error");
-      setError(err.message ?? "Submission failed — please try again or reach us on WhatsApp.");
+      setError(err.message ?? "Submission failed. Please try again or reach us on WhatsApp.");
     }
   }
 
@@ -259,9 +259,9 @@ function JoinPage() {
               <div>
                 <label className={labelCls}>Brief description of yourself</label>
                 <textarea required maxLength={1500} rows={5} className={`${inputCls} resize-none`}
-                  placeholder="Tell us about yourself — your experience, personality, availability, and why you want to work with OnCue"
+                  placeholder="Tell us about yourself: your experience, personality, availability, and why you want to work with OnCue"
                   {...f("description")} />
-                <p className="text-[11px] text-white/30 mt-1">{form.description.length}/1500</p>
+                <p className="text-[11px] text-white/50 mt-1">{form.description.length}/1500</p>
               </div>
             </div>
 
@@ -269,7 +269,7 @@ function JoinPage() {
             <div>
               <h2 className="text-xs uppercase tracking-[0.3em] text-[var(--color-gold)] font-bold mb-2">Photos</h2>
               <p className="text-white/60 text-sm mb-6">
-                Upload 4 photos — a clear face shot, a full-body shot, and two others showing your style. Click each box to add a photo.
+                Upload 4 photos: a clear face shot, a full-body shot, and two others showing your style. Click each box to add a photo.
               </p>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">

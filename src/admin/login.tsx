@@ -26,7 +26,7 @@ export default function AdminLogin() {
     if (error) {
       const msg = error.message.toLowerCase();
       if (msg.includes("fetch") || msg.includes("network") || msg.includes("load")) {
-        setError("Couldn't reach the server — check your connection and try again.");
+        setError("Couldn't reach the server. Check your connection and try again.");
       } else if (msg.includes("invalid") || msg.includes("credentials") || msg.includes("password")) {
         setError("Incorrect email or password.");
       } else {

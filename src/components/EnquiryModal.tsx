@@ -72,7 +72,7 @@ export function EnquiryModal({ onClose }: { onClose: () => void }) {
               <input type="hidden" name="message" />
 
               {status === "error" && (
-                <p className="text-red-500 text-sm">Something went wrong — please try again.</p>
+                <p className="text-red-500 text-sm">Something went wrong. Please try again.</p>
               )}
 
               {/* Actions */}

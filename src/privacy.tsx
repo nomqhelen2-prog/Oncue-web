@@ -67,7 +67,7 @@ function PrivacyPage() {
               "Any other information you voluntarily provide to us in the course of our business relationship.",
             ].map((item, i) => (
               <li key={i} className="flex gap-3">
-                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">—</span>
+                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">•</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -92,7 +92,7 @@ function PrivacyPage() {
               "Processing is necessary for pursuing our legitimate business interests, provided those interests are not overridden by your right to privacy.",
             ].map((item, i) => (
               <li key={i} className="flex gap-3">
-                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">—</span>
+                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">•</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -111,7 +111,7 @@ function PrivacyPage() {
               "To send you relevant marketing communications where you have consented to receive them.",
             ].map((item, i) => (
               <li key={i} className="flex gap-3">
-                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">—</span>
+                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">•</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -135,7 +135,7 @@ function PrivacyPage() {
               "In connection with a merger, acquisition or sale of our business, provided that the receiving party agrees to be bound by privacy obligations no less protective than those set out in this policy.",
             ].map((item, i) => (
               <li key={i} className="flex gap-3">
-                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">—</span>
+                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">•</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -159,7 +159,7 @@ function PrivacyPage() {
               "Staff and payroll records are retained for the period required under the Basic Conditions of Employment Act and applicable tax legislation.",
             ].map((item, i) => (
               <li key={i} className="flex gap-3">
-                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">—</span>
+                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">•</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -198,7 +198,7 @@ function PrivacyPage() {
               "The right to submit a complaint to the Information Regulator of South Africa at inforeg@justice.gov.za or by visiting www.inforegulator.org.za.",
             ].map((item, i) => (
               <li key={i} className="flex gap-3">
-                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">—</span>
+                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">•</span>
                 <span>{item}</span>
               </li>
             ))}

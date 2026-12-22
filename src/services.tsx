@@ -34,12 +34,12 @@ function ServicesPage() {
         <img
           src={images.servicesBackground}
           alt="Premium event activation"
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
+          className="absolute inset-0 w-full h-full object-cover opacity-50"
           loading="eager"
           fetchPriority="high"
           decoding="async"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/50 to-transparent" />
         <Starburst className="absolute top-12 right-10 w-28 h-28 text-white hidden md:block" />
         <div className="relative max-w-7xl mx-auto px-6 py-24">
           <h1 className="text-4xl sm:text-5xl md:text-8xl font-black uppercase tracking-tight">Our Services</h1>

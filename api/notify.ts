@@ -28,7 +28,7 @@ export default async function handler(req: any, res: any) {
   let html: string;
 
   if (body.test) {
-    subject = "✅ OnCue Marketing — Email notifications are working!";
+    subject = "✅ OnCue Marketing: Email notifications are working!";
     html = `
       <div style="font-family:sans-serif;max-width:560px;margin:0 auto;background:#000;color:#fff;padding:32px;border-radius:8px;">
         <h2 style="color:#c9a84c;margin-top:0;">OnCue Marketing</h2>
@@ -37,11 +37,11 @@ export default async function handler(req: any, res: any) {
       </div>
     `;
   } else {
-    const { name = "Unknown", amount = "—", jobDate = "—", group = "—" } = body;
-    subject = `📋 New Invoice Submitted — ${name}`;
+    const { name = "Unknown", amount = "N/A", jobDate = "N/A", group = "N/A" } = body;
+    subject = `📋 New Invoice Submitted: ${name}`;
     html = `
       <div style="font-family:sans-serif;max-width:560px;margin:0 auto;background:#000;color:#fff;padding:32px;border-radius:8px;">
-        <h2 style="color:#c9a84c;margin-top:0;">New Invoice — OnCue Marketing</h2>
+        <h2 style="color:#c9a84c;margin-top:0;">New Invoice: OnCue Marketing</h2>
         <table style="width:100%;border-collapse:collapse;font-size:15px;">
           <tr><td style="padding:10px 0;border-bottom:1px solid #222;color:#999;width:140px;">Staff Member</td><td style="padding:10px 0;border-bottom:1px solid #222;font-weight:600;">${name}</td></tr>
           <tr><td style="padding:10px 0;border-bottom:1px solid #222;color:#999;">Job Date</td><td style="padding:10px 0;border-bottom:1px solid #222;">${jobDate}</td></tr>

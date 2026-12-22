@@ -34,7 +34,7 @@ export function ProgressiveImage({
 
   // src is always the original URL — safe fallback if Vercel optimizer is unavailable.
   // srcSet carries the optimized versions; browser picks the best one automatically.
-  const srcSet = makeSrcSet(src);
+  const srcSet = import.meta.env.PROD ? makeSrcSet(src) : undefined;
 
   return (
     <div className="relative w-full h-full overflow-hidden">

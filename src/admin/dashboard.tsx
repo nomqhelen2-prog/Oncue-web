@@ -7,7 +7,7 @@ import {
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 function fmt(n: number | null) {
-  if (n == null) return "—";
+  if (n == null) return "N/A";
   return `R ${n.toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 function fmtDate(d: string) {
@@ -188,7 +188,7 @@ function DetailDrawer({ inv, onClose, onTogglePaid, onDelete, onUpdate }: {
               : "bg-[var(--color-gold)] text-black hover:brightness-110"
           }`}
         >
-          {inv.paid ? "✓ Paid — Mark as Unpaid" : "Mark as Paid"}
+          {inv.paid ? "✓ Paid (Mark as Unpaid)" : "Mark as Paid"}
         </button>
 
         <div className="flex gap-2">
@@ -346,7 +346,7 @@ function PromoterDrawer({ promo, onClose, onStatusChange, onDelete }: {
   const waHref = `https://web.whatsapp.com/send?phone=${waNumber}&text=${waText}`;
 
   // Email — build the mailto string and open via window.open() for reliability
-  const emailSubject = "Your OnCue Marketing Application — Approved!";
+  const emailSubject = "Your OnCue Marketing Application: Approved!";
   const emailBody    =
     `Hi ${promo.name ?? "there"},\n\nCongratulations! We are pleased to let you know that your application to join the OnCue Marketing promoter team has been approved.\n\nWe will be in touch with more details about upcoming activations.\n\nWarm regards,\nOnCue Marketing Team`;
   const emailHref = `mailto:${promo.email ?? ""}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
@@ -360,14 +360,14 @@ function PromoterDrawer({ promo, onClose, onStatusChange, onDelete }: {
   }
 
   const details: [string, string][] = [
-    ["WhatsApp",   promo.phone      ?? "—"],
-    ["Email",      promo.email      ?? "—"],
-    ["Age",        promo.age        ?? "—"],
-    ["Location",   promo.location   ?? "—"],
-    ["Height",     promo.height     ?? "—"],
-    ["Dress Size", promo.dress_size ?? "—"],
-    ["Top Size",   promo.top_size   ?? "—"],
-    ["Pant Size",  promo.pant_size  ?? "—"],
+    ["WhatsApp",   promo.phone      ?? "N/A"],
+    ["Email",      promo.email      ?? "N/A"],
+    ["Age",        promo.age        ?? "N/A"],
+    ["Location",   promo.location   ?? "N/A"],
+    ["Height",     promo.height     ?? "N/A"],
+    ["Dress Size", promo.dress_size ?? "N/A"],
+    ["Top Size",   promo.top_size   ?? "N/A"],
+    ["Pant Size",  promo.pant_size  ?? "N/A"],
     ["Applied",    new Date(promo.created_at).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" })],
   ];
 
@@ -454,7 +454,7 @@ function PromoterDrawer({ promo, onClose, onStatusChange, onDelete }: {
               )}
             </div>
             <p className="text-[10px] text-white/30 leading-relaxed">
-              Opens WhatsApp / your mail app with a pre-written message — you can edit before sending.
+              Opens WhatsApp / your mail app with a pre-written message. You can edit before sending.
             </p>
           </div>
         )}
@@ -462,7 +462,7 @@ function PromoterDrawer({ promo, onClose, onStatusChange, onDelete }: {
         {/* Photos */}
         {images.length > 0 && (
           <div>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-white/60 mb-3 font-bold">Photos — tap to view</p>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-white/60 mb-3 font-bold">Photos (tap to view)</p>
             <div className="grid grid-cols-2 gap-2">
               {images.map((url, i) => (
                 <button
@@ -1005,8 +1005,8 @@ export default function AdminDashboard() {
                               {p.phone && <p className="text-xs text-green-700 mt-0.5 truncate">📱 {p.phone}</p>}
                               {p.email && <p className="text-xs text-gray-400 truncate">✉ {p.email}</p>}
                             </div>
-                            <div className="px-4 py-4 flex items-center text-sm text-gray-700">{p.age ?? "—"}</div>
-                            <div className="px-4 py-4 flex items-center text-sm text-gray-700 truncate">{p.location ?? "—"}</div>
+                            <div className="px-4 py-4 flex items-center text-sm text-gray-700">{p.age ?? "N/A"}</div>
+                            <div className="px-4 py-4 flex items-center text-sm text-gray-700 truncate">{p.location ?? "N/A"}</div>
                             <div className="px-4 py-4 flex items-center text-sm text-gray-700 whitespace-nowrap">
                               {new Date(p.created_at).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" })}
                             </div>
@@ -1186,10 +1186,10 @@ export default function AdminDashboard() {
                       <p className="text-xs text-gray-400 mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">{inv.email}</p>
                     </div>
                     <div className="px-4 py-4 flex items-center">
-                      <p className="text-sm text-gray-700 whitespace-nowrap overflow-hidden text-ellipsis">{inv.whatsapp_group || "—"}</p>
+                      <p className="text-sm text-gray-700 whitespace-nowrap overflow-hidden text-ellipsis">{inv.whatsapp_group || "N/A"}</p>
                     </div>
                     <div className="px-4 py-4 flex items-center">
-                      <span className="text-sm text-gray-700 capitalize whitespace-nowrap">{inv.job_type || "—"}</span>
+                      <span className="text-sm text-gray-700 capitalize whitespace-nowrap">{inv.job_type || "N/A"}</span>
                     </div>
                     <div className="px-4 py-4 flex items-center">
                       <span className="text-sm text-gray-700 whitespace-nowrap">{fmtDate(inv.submission_date || inv.created_at)}</span>

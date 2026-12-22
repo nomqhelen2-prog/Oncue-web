@@ -140,8 +140,8 @@ export default async function handler(req: any, res: any) {
 
     if (apiKey && adminEmail) {
       const name     = fields.name     ?? "Unknown";
-      const location = fields.location ?? "—";
-      const age      = fields.age      ?? "—";
+      const location = fields.location ?? "N/A";
+      const age      = fields.age      ?? "N/A";
 
       const html = `
         <div style="font-family:sans-serif;max-width:540px;margin:0 auto;color:#111">
@@ -155,11 +155,11 @@ export default async function handler(req: any, res: any) {
               <tr><td style="padding:8px 0;color:#888;width:130px">Name</td><td style="padding:8px 0;font-weight:600">${name}</td></tr>
               <tr><td style="padding:8px 0;color:#888">Age</td><td style="padding:8px 0">${age}</td></tr>
               <tr><td style="padding:8px 0;color:#888">Location</td><td style="padding:8px 0">${location}</td></tr>
-              <tr><td style="padding:8px 0;color:#888">Phone</td><td style="padding:8px 0">${fields.phone ?? "—"}</td></tr>
-              <tr><td style="padding:8px 0;color:#888">Height</td><td style="padding:8px 0">${fields.height ?? "—"}</td></tr>
-              <tr><td style="padding:8px 0;color:#888">Dress Size</td><td style="padding:8px 0">${fields.dress_size ?? "—"}</td></tr>
-              <tr><td style="padding:8px 0;color:#888">Top Size</td><td style="padding:8px 0">${fields.top_size ?? "—"}</td></tr>
-              <tr><td style="padding:8px 0;color:#888">Pant Size</td><td style="padding:8px 0">${fields.pant_size ?? "—"}</td></tr>
+              <tr><td style="padding:8px 0;color:#888">Phone</td><td style="padding:8px 0">${fields.phone ?? "N/A"}</td></tr>
+              <tr><td style="padding:8px 0;color:#888">Height</td><td style="padding:8px 0">${fields.height ?? "N/A"}</td></tr>
+              <tr><td style="padding:8px 0;color:#888">Dress Size</td><td style="padding:8px 0">${fields.dress_size ?? "N/A"}</td></tr>
+              <tr><td style="padding:8px 0;color:#888">Top Size</td><td style="padding:8px 0">${fields.top_size ?? "N/A"}</td></tr>
+              <tr><td style="padding:8px 0;color:#888">Pant Size</td><td style="padding:8px 0">${fields.pant_size ?? "N/A"}</td></tr>
             </table>
             <div style="margin-top:16px;padding-top:16px;border-top:1px solid #eee">
               <p style="color:#888;font-size:12px;margin:0 0 8px">About</p>
@@ -174,7 +174,7 @@ export default async function handler(req: any, res: any) {
         body: JSON.stringify({
           from,
           to: adminEmail,
-          subject: `New Promoter Application — ${name} (${location})`,
+          subject: `New Promoter Application: ${name} (${location})`,
           html,
         }),
       }).catch(() => {});

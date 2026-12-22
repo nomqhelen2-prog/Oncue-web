@@ -63,7 +63,7 @@ function TermsPage() {
               "Reproduce, duplicate, copy or resell any part of the Website in contravention of these Terms.",
             ].map((item, i) => (
               <li key={i} className="flex gap-3">
-                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">—</span>
+                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">•</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -137,7 +137,7 @@ function TermsPage() {
               "Errors, omissions or inaccuracies in the content of the Website.",
             ].map((item, i) => (
               <li key={i} className="flex gap-3">
-                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">—</span>
+                <span className="text-[var(--color-gold)] mt-0.5 flex-shrink-0">•</span>
                 <span>{item}</span>
               </li>
             ))}

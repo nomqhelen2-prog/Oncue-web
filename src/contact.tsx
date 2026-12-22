@@ -41,7 +41,7 @@ function checkRateLimit(): { allowed: boolean; waitMinutes?: number } {
 }
 
 const inputCls =
-  "w-full bg-transparent border-b border-white/20 py-3 focus:outline-none focus:border-[var(--color-gold)] text-white placeholder:text-white/30";
+  "w-full bg-transparent border-b border-white/20 py-3 focus:outline-none focus:border-[var(--color-gold)] text-white placeholder:text-white/50";
 const labelCls = "block text-xs uppercase tracking-widest text-white/80 mb-2";
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -134,7 +134,7 @@ function ContactPage() {
           <h2 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-wide leading-tight">
             Partner With Us
           </h2>
-          <p className="text-white/50 text-sm">
+          <p className="text-white/70 text-sm">
             Brands, agencies, and event organisers tell us about your next activation.
           </p>
 
@@ -184,7 +184,7 @@ function ContactPage() {
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         {/* Dark overlay + fade to black at bottom */}
-        <div className="absolute inset-0 bg-black/60" />
+        <div className="absolute inset-0 bg-black/40" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 40%, #000 100%)" }} />
 
         {/* Content */}
@@ -195,7 +195,7 @@ function ContactPage() {
               Want to Join<br />the Team?
             </h2>
             <p className="text-white/70 text-base leading-relaxed max-w-md">
-              We're always looking for talented promoters and brand ambassadors across JHB, CPT, and DBN. Apply on our dedicated page — we'll review your application and be in touch.
+              We're always looking for talented promoters and brand ambassadors across JHB, CPT, and DBN. Apply on our dedicated page. We'll review your application and be in touch.
             </p>
           </div>
           <div className="flex md:justify-end">

@@ -26,7 +26,7 @@ function AboutPage() {
             From product launches and corporate events to in-store promotions and large-scale activations, OnCue Marketing provides tailored marketing support designed to enhance brand presence, engage audiences and drive measurable impact.
           </p>
           <p className="text-[var(--color-gold)] font-bold uppercase tracking-wider">
-            At OnCue, we don't just execute campaigns — we create brand moments that resonate.
+            At OnCue, we don't just execute campaigns. We create brand moments that resonate.
           </p>
         </div>
       </section>
@@ -45,7 +45,7 @@ function AboutPage() {
           </p>
           <h3 className="text-[var(--color-gold)] font-bold uppercase tracking-widest mb-2">Mission</h3>
           <p className="text-white/85 leading-relaxed">
-            Our mission is to deliver exceptional, high impact brand experiences through strategic insight, world class staffing and meticulous execution. We translate brand ambition into immersive moments that captivate audiences, elevate brand presence4 and produce measurable results at every touchpoint.
+            Our mission is to deliver exceptional, high impact brand experiences through strategic insight, world class staffing and meticulous execution. We translate brand ambition into immersive moments that captivate audiences, elevate brand presence and produce measurable results at every touchpoint.
           </p>
         </div>
       </section>
